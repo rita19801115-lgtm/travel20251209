@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本中部獨旅快閃 | 名古屋 & 金澤</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1e3a8a; /* 深藍色 - 夜行巴士/冬夜 */
+            --secondary: #d4af37; /* 金色 - 金澤金箔 */
+            --accent: #ef4444; /* 紅色 - 美食/神社 */
+            --bg: #f8fafc; /* 雪白背景 */
+            --glass: rgba(255, 255, 255, 0.85);
+            --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg);
+            color: #334155;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section with Parallax Vibe */
+        header {
+            background: linear-gradient(135deg, #1e293b, #3b82f6);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://images.unsplash.com/photo-1542051841857-5f906991ddb9?q=80&w=2070&auto=format&fit=crop') center/cover;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-family: 'Zen Maru Gothic', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Flight Info Cards */
+        .flight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: -30px auto 3rem;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .flight-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-left: 5px solid var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .flight-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .flight-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 1rem;
+        }
+
+        .flight-details h3 {
+            font-size: 1rem;
+            color: #64748b;
+        }
+        .flight-details p {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 0 1rem;
+        }
+
+        .tab-btn {
+            background: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #64748b;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            font-family: 'Zen Maru Gothic', sans-serif;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Timeline Container */
+        .schedule-container {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+
+        .day-schedule {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        .day-schedule.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Timeline Items */
+        .timeline-item {
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 2rem;
+            opacity: 0; /* Hidden for scroll animation */
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 5px;
+            bottom: -35px; /* Connect line */
+            width: 2px;
+            background: #e2e8f0;
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .timeline-marker.food { border-color: var(--accent); }
+        .timeline-marker.transport { border-color: #64748b; }
+        .timeline-marker.gold { border-color: var(--secondary); }
+
+        .card {
+            background: var(--glass);
+            padding: 1.25rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            background: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transform: scale(1.02);
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-tag {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .tag-food { background: #fee2e2; color: #991b1b; }
+        .tag-shop { background: #fef3c7; color: #92400e; }
+        .tag-view { background: #dbeafe; color: #1e40af; }
+        .tag-move { background: #f1f5f9; color: #475569; }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 0.5rem;
+        }
+
+        /* Night Bus Special Section */
+        .night-bus-banner {
+            background: linear-gradient(90deg, #0f172a, #1e3a8a);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .night-bus-banner i {
+            font-size: 2rem;
+            opacity: 0.5;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        /* Utility for icons */
+        .fa-utensils { color: var(--accent); }
+        .fa-train, .fa-bus { color: #64748b; }
+        .fa-camera { color: var(--primary); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="subtitle">2025.12.09 - 12.11</div>
+        <h1>日本中部 獨旅快閃</h1>
+        <p>名古屋 Nagoya <i class="fa-solid fa-arrow-right-long" style="margin:0 10px"></i> 金澤 Kanazawa</p>
+    </div>
+</header>
+
+<div class="flight-grid">
+    <div class="flight-card">
+        <i class="fa-solid fa-plane-departure flight-icon"></i>
+        <div class="flight-details">
+            <h3>去程 (樂桃 MM722)</h3>
+            <p>02:55 TPE → 06:25 NGO</p>
+        </div>
+    </div>
+    <div class="flight-card" style="border-left-color: var(--secondary);">
+        <i class="fa-solid fa-plane-arrival flight-icon" style="color: var(--secondary);"></i>
+        <div class="flight-details">
+            <h3>回程 (虎航 IT253)</h3>
+            <p>16:45 KMQ → 19:20 TPE</p>
+        </div>
+    </div>
+</div>
+
+<div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('day1')">Day 1 名古屋</button>
+    <button class="tab-btn" onclick="switchTab('day2')">Day 2 金澤</button>
+    <button class="tab-btn" onclick="switchTab('day3')">Day 3 返程</button>
+</div>
+
+<div class="schedule-container">
+
+    <div id="day1" class="day-schedule active">
+        
+        <div class="timeline-item">
+            <div class="timeline-marker transport"></div>
+            <div class="card">
+                <h3>入境 & 移動 <span class="card-tag tag-move">Move</span></h3>
+                <p>NGO 中部國際機場 ➝ 名鐵 μ-SKY 特急 ➝ 名古屋站</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker food"></div>
+            <div class="card">
+                <h3>MiniStop 補給 <span class="card-tag tag-food">Food</span></h3>
+                <p>太閣通口椿町店。來日本的第一個超商早餐！</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="card" style="background: linear-gradient(to right, #eff6ff, white);">
+                <h3>Klook 一日遊 <span class="card-tag tag-view">Highlight</span></h3>
+                <p><i class="fa-solid fa-mountain"></i> <strong>飛驒高山 + 合掌村</strong></p>
+                <p style="font-size: 0.8rem; margin-top: 5px;">*冬季雪景重點行程</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="card">
+                <h3>名古屋站周邊巡禮 <span class="card-tag tag-shop">Shop</span></h3>
+                <p>Nana醬人形打卡 ➝ BIC Camera (西店) ➝ 蔦屋書店 (則武新町)</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker food"></div>
+            <div class="card">
+                <h3>美食馬拉松 (甜點篇) <span class="card-tag tag-food">Sweet</span></h3>
+                <ul style="padding-left: 20px; font-size: 0.9rem; color: #64748b; margin-top: 5px;">
+                    <li><strong>Café gentiane:</strong> 小雞布丁蛋糕 🐣</li>
+                    <li><strong>HARBS 本店:</strong> 必吃水果千層 🍰</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker food"></div>
+            <div class="card">
+                <h3>美食馬拉松 (正餐篇) <span class="card-tag tag-food">Dinner</span></h3>
+                <p>熱田蓬萊軒 (鰻魚飯) / 矢場丼 (味噌豬排) / 麵家獅子丸 (拉麵)</p>
+                <p style="font-size: 0.8rem;">*視排隊狀況彈性選擇</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="card">
+                <h3>SUNSHINE 榮 & 星巴克 <span class="card-tag tag-view">Night</span></h3>
+                <p>JR GATE TOWER 星巴克，欣賞名古屋夜景。</p>
+            </div>
+        </div>
+
+        <div class="night-bus-banner">
+            <div>
+                <h3 style="margin:0">VIP Liner 夜行巴士</h3>
+                <p style="font-size: 0.8rem; opacity: 0.8;">名古屋新幹線口 ➝ 金澤車站西口 (車上過夜)</p>
+            </div>
+            <i class="fa-solid fa-bus"></i>
+        </div>
+    </div>
+
+    <div id="day2" class="day-schedule">
+        <div class="timeline-item">
+            <div class="timeline-marker transport"></div>
+            <div class="card">
+                <h3>抵達金澤 <span class="card-tag tag-move">Arrival</span></h3>
+                <p>金澤車站西口。早安，雪國！</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker food"></div>
+            <div class="card">
+                <h3>車站早餐 <span class="card-tag tag-food">Breakfast</span></h3>
+                <p>German Bakery / DonQ / 吉野家 / 站弁處</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="card">
+                <h3>鼓門 (Tsuzumi-mon) <span class="card-tag tag-view">Iconic</span></h3>
+                <p>金澤最經典地標，拍照打卡。</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker food"></div>
+            <div class="card">
+                <h3>近江町市場 <span class="card-tag tag-food">Seafood</span></h3>
+                <p>金澤的廚房，享用新鮮海鮮。</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker gold"></div>
+            <div class="card" style="border-left: 3px solid var(--secondary);">
+                <h3>茶屋街散策 <span class="card-tag tag-view">Culture</span></h3>
+                <p><strong>主計町茶屋街 ➝ 東茶屋街</strong></p>
+                <p style="margin-top:5px;"><i class="fa-solid fa-ice-cream" style="color:var(--secondary)"></i> 箔一 (東山店) 金箔冰淇淋必吃</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker view"></div>
+            <div class="card">
+                <h3>名園與歷史 <span class="card-tag tag-view">Walk</span></h3>
+                <p>金澤城公園 ➝ <strong>兼六園 (日本三名園)</strong></p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="card">
+                <h3>現代藝術與神社 <span class="card-tag tag-view">Art</span></h3>
+                <p>金澤21世紀美術館 ➝ 石浦神社 (最古老神社) ➝ 西茶屋街</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker food"></div>
+            <div class="card">
+                <h3>晚餐：金澤肉食堂 <span class="card-tag tag-food">Dinner</span></h3>
+                <p>百番街店。大口吃肉犒賞雙腿。</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker transport"></div>
+            <div class="card">
+                <h3>Check-in <span class="card-tag tag-move">Hotel</span></h3>
+                <p><strong>TORIFITO 托里菲托飯店</strong> (Hotel Torifito Kanazawa)</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="day3" class="day-schedule">
+        <div class="timeline-item">
+            <div class="timeline-marker food"></div>
+            <div class="card">
+                <h3>McDonald's <span class="card-tag tag-food">Breakfast</span></h3>
+                <p>快速解決早餐，準備最後衝刺。</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker gold"></div>
+            <div class="card">
+                <h3>金澤百番街最後採買 <span class="card-tag tag-shop">Shopping</span></h3>
+                <ul style="padding-left: 20px; font-size: 0.9rem; color: #64748b; margin-top: 5px;">
+                    <li><strong>金澤 FORUS:</strong> 流行服飾</li>
+                    <li><strong>Rinto おみやげ処:</strong> 土產伴手禮</li>
+                    <li><strong>100ban Mart:</strong> 超市補貨 (あんと西2樓)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker transport"></div>
+            <div class="card">
+                <h3>前往機場 <span class="card-tag tag-move">Bus</span></h3>
+                <p>金澤車站西口3號站牌 ➝ <strong>利木津巴士</strong> ➝ KMQ 小松機場</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-marker transport"></div>
+            <div class="card">
+                <h3>平安返家 <span class="card-tag tag-move">Fly</span></h3>
+                <p>16:45 起飛 ➝ 19:20 抵達 TPE 桃園機場</p>
+                <p style="margin-top:10px;"><strong>Welcome Home! 🏠</strong></p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2025 Japan Flash Trip Itinerary. Created with Vibe Coding.</p>
+</footer>
+
+<script>
+    // Tab Switching Logic
+    function switchTab(dayId) {
+        // Hide all contents
+        const contents = document.querySelectorAll('.day-schedule');
+        contents.forEach(content => content.classList.remove('active'));
+        
+        // Deactivate all buttons
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        
+        // Show selected content
+        document.getElementById(dayId).classList.add('active');
+        
+        // Activate selected button
+        event.target.classList.add('active');
+
+        // Reset animations
+        resetAnimations();
+    }
+
+    // Scroll Animation Observer
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    function resetAnimations() {
+        const items = document.querySelectorAll('.timeline-item');
+        items.forEach(item => {
+            item.classList.remove('visible');
+            observer.observe(item);
+        });
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+        resetAnimations();
+    });
+</script>
+
+</body>
+</html>
